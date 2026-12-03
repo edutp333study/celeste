@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cubo 3D Interactivo</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      overflow: hidden;
+    }
+
+    .gallery {
+      perspective: 1200px;
+      width: 600px;
+      height: 600px;
+      position: relative;
+    }
+
+    .hall {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-20deg) rotateY(20deg);
+      transition: transform 0.1s linear;
+    }
+
+    .image {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.95;
+      border: 2px solid #000;
+    }
+
+    /* Frente */
+    .front {
+      transform: rotateY(0deg) translateZ(300px);
+      background-image: url("a1.jpeg");
+    }
+
+    /* Atrás */
+    .back {
+      transform: rotateY(180deg) translateZ(300px);
+      background-image: url("a2.png");
+    }
+
+    /* Izquierda */
+    .left {
+      transform: rotateY(-90deg) translateZ(300px);
+      background-image: url("a3.jpeg");
+    }
+
+    /* Derecha */
+    .right {
+      transform: rotateY(90deg) translateZ(300px);
+      background-image: url("a4.jpeg");
+    }
+
+    /* Techo */
+    .top {
+      transform: rotateX(90deg) translateZ(300px);
+      background-image: url("a5.jpeg");
+    }
+
+    /* Piso */
+    .bottom {
+      transform: rotateX(-90deg) translateZ(300px);
+      background-image: url("a6.jpeg");
+    }
+  </style>
+</head>
+<body>
+  <div class="gallery">
+    <div class="hall">
+      <div class="image front"></div>
+      <div class="image back"></div>
+      <div class="image left"></div>
+      <div class="image right"></div>
+      <div class="image top"></div>
+      <div class="image bottom"></div>
+    </div>
+  </div>
+
+  <script>
+    const hall = document.querySelector(".hall");
+
+    let rotateY = 0;
+    let rotateX = 0;
+    let isDragging = false;
+    let startX, startY;
+
+    // --- Mouse drag ---
+    document.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    document.addEventListener("mouseup", () => {
+      isDragging = false;
+    });
+
+    document.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+
+      let deltaX = e.clientX - startX;
+      let deltaY = e.clientY - startY;
+
+      rotateY += deltaX * 0.3;
+      rotateX -= deltaY * 0.2;
+
+      hall.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    // --- Teclado ---
+    document.addEventListener("keydown", (e) => {
+      const step = 10;
+      if (e.key === "ArrowLeft") rotateY -= step;
+      if (e.key === "ArrowRight") rotateY += step;
+      if (e.key === "ArrowUp") rotateX -= step;
+      if (e.key === "ArrowDown") rotateX += step;
+
+      hall.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+  </script>
+</body>
+</html>
+
